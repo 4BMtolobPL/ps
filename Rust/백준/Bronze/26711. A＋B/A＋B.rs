@@ -23,14 +23,14 @@ fn add(mut lhs: BigInt, mut rhs: BigInt) -> BigInt {
 }
 
 struct BigInt {
-    data: Vec<u32>,
+    data: Vec<u64>,
 }
 
 impl BigInt {
     fn new(s: &str) -> Self {
         let v: Vec<char> = s.chars().collect();
         let data = v
-            .rchunks(9)
+            .rchunks(18)
             .map(|chunk| chunk.iter().collect::<String>())
             .map(|s| s.parse().unwrap())
             .collect();
@@ -43,8 +43,8 @@ impl BigInt {
 
         for i in 0..other.data.len() {
             self.data[i] += other.data[i] + carry;
-            carry = self.data[i] / 1_000_000_000;
-            self.data[i] %= 1_000_000_000;
+            carry = self.data[i] / 1_000_000_000_000_000_000;
+            self.data[i] %= 1_000_000_000_000_000_000;
         }
 
         for i in other.data.len()..self.data.len() {
@@ -52,7 +52,7 @@ impl BigInt {
                 break;
             }
 
-            if self.data[i] == 999_999_999 {
+            if self.data[i] == 999_999_999_999_999_999 {
                 self.data[i] = 0;
             } else {
                 self.data[i] += 1;
@@ -73,7 +73,7 @@ impl Display for BigInt {
         write!(f, "{}", iter.next().unwrap()).unwrap();
 
         for i in iter {
-            write!(f, "{:09}", i).unwrap();
+            write!(f, "{:018}", i).unwrap();
         }
 
         Ok(())
